@@ -38,7 +38,7 @@ const meta = {
     children: data.map((value, index) => {
       if (index === data.length - 1) {
         return (
-          <Popover key={index} placement='bottom-end'>
+          <Popover key={index}>
             <Popover.Trigger>
               <Button theme='border'>{value}</Button>
             </Popover.Trigger>
