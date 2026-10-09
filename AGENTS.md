@@ -17,7 +17,7 @@
 
 - `package.json` — root workspace-конфиг (`workspaces/*`), общие скрипты (`dev`, `build`, `lint`, `format`).
 - `package-lock.json` — lockfile npm.
-- `README.md` — краткая документация проекта.
+- `README.md` / `README.ru.md` — документация проекта (EN/RU). `workspaces/pbcomponents/README.md` — копия английской версии для npm, при правке синхронизировать (`cp README.md workspaces/pbcomponents/README.md`).
 - `LICENSE` — лицензия.
 - `.github/` — CI/workflows.
 - `.vscode/` — локальные настройки IDE.

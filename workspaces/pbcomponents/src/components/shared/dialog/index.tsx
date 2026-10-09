@@ -1,6 +1,7 @@
 'use client';
 
 import Button, { ButtonProps } from '@/components/shared/button';
+import { lockScroll, unlockScroll } from '@/hooks/scroll-lock';
 import useControllableState from '@/hooks/use-controllable-state';
 import useMergeRefs from '@/hooks/use-merge-refs';
 import useScreenSize from '@/hooks/use-screen-size';
@@ -123,6 +124,7 @@ const Dialog = (props: DialogProps) => {
   const closeDuration = animationDuration * CLOSE_DURATION_RATIO;
   const wasOpenRef = useRef<boolean>(controlledOpen ?? defaultOpen ?? false);
   const onCloseRef = useRef(onClose);
+  const scrollLockedRef = useRef(false);
 
   const [stateOpen, setStateOpen] = useControllableState<boolean>({
     value: controlledOpen,
@@ -182,10 +184,18 @@ const Dialog = (props: DialogProps) => {
         // showModal сам ставит фокус на первый элемент внутри (кнопку закрытия) — переводим его на само окно
         node.focus({ preventScroll: true });
       }
+      if (!scrollLockedRef.current) {
+        scrollLockedRef.current = true;
+        lockScroll();
+      }
     } else if (wasOpen) {
       closeTimer = setTimeout(() => {
         if (node.open) {
           node.close();
+        }
+        if (scrollLockedRef.current) {
+          scrollLockedRef.current = false;
+          unlockScroll();
         }
         onCloseRef.current(false, id);
       }, closeDuration + CLOSE_DELAY_BUFFER);
@@ -197,6 +207,16 @@ const Dialog = (props: DialogProps) => {
       if (closeTimer) clearTimeout(closeTimer);
     };
   }, [closeDuration, id, open]);
+
+  // если окно размонтировали открытым — снимаем блокировку скролла
+  useEffect(() => {
+    return () => {
+      if (scrollLockedRef.current) {
+        scrollLockedRef.current = false;
+        unlockScroll();
+      }
+    };
+  }, []);
 
   const { triggerProps, contentProps, headerProps, bodyProps, footerProps, closeProps } = useMemo<{
     triggerProps: DialogTriggerProps | null;
