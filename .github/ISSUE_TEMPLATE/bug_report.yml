@@ -1,0 +1,30 @@
+name: Bug report
+description: Report a problem with pbcomponents.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: pbcomponents version
+      placeholder: Installed package version
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the component, its props, and a minimal React example.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+      description: Describe what you expected and what happened. Add an error message or screenshot if it helps.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include your React version and browser when relevant. For build issues, include Node.js and the build tool.

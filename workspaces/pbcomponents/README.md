@@ -259,6 +259,8 @@ npm test
 
 Bug reports and ideas are welcome in [issues](https://github.com/prosazhin/pbcomponents/issues).
 
+For pull requests and local checks, see [CONTRIBUTING.md](https://github.com/prosazhin/pbcomponents/blob/main/CONTRIBUTING.md).
+
 ## Author
 
 **Evgenii Sazhin**, frontend developer & designer — [prosazhin.dev](https://prosazhin.dev?lang=en) ·

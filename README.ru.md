@@ -259,6 +259,8 @@ npm test
 
 Сообщения об ошибках и идеи приветствуются в [issues](https://github.com/prosazhin/pbcomponents/issues).
 
+Порядок работы с pull requests и команды для проверок описаны в [CONTRIBUTING.md](https://github.com/prosazhin/pbcomponents/blob/main/CONTRIBUTING.md).
+
 ## Автор
 
 **Евгений Сажин**, фронтенд-разработчик и дизайнер — [prosazhin.dev](https://prosazhin.dev?lang=ru) ·
